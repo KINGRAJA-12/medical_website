@@ -43,6 +43,7 @@ export const useAuth=create((set,get)=>({
             let res=await axiosInstance.post("/auth/logout",{refresh})
             localStorage.clear()
             navigater("/login")
+            set({user:null})
             toast.success("logout successfully")
         }catch(err){
             toast.error(err?.response?.data?.message||err?.message||"logout successfully")
